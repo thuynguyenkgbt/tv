@@ -9,7 +9,7 @@ permissions:
   contents: write
 
 jobs:
-  build:
+    build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
@@ -562,7 +562,7 @@ jobs:
 
               override fun onStop() {
                   super.onStop()
-                  if (!isInPictureInPictureMode) player?.pause()
+                  if (!isInPictureInPictureMode)                       player?.pause()
               }
 
               override fun onUserLeaveHint() {
