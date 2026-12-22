@@ -562,9 +562,15 @@ jobs:
 
               override fun onStop() {
                   super.onStop()
-                  player?.pause()
+                  if (!isInPictureInPictureMode) player?.pause()
               }
 
+              override fun onUserLeaveHint() {
+                  super.onUserLeaveHint()
+                  if (box.visibility == View.VISIBLE) {
+                  try { enterPictureInPictureMode(android.app.PictureInPictureParams.Builder().setAspectRatio(android.util.Rational(16, 9)).build()) } catch (e: Exception) {}
+    }
+}
               override fun onDestroy() {
                   super.onDestroy()
                   release()
