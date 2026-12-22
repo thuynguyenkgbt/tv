@@ -11,8 +11,8 @@ permissions:
 jobs:
       build:
            runs-on: ubuntu-latest
-    steps:
-      - name: Checkout code
+           steps:
+       - name: Checkout code
         uses: actions/checkout@v4
 
       - name: Set up JDK 17
@@ -30,8 +30,9 @@ jobs:
                   google()
                   mavenCentral()
                   gradlePluginPortal()
-              }
-          }
+             
+         }
+         }
           dependencyResolutionManagement {
               repositories {
                   google()
